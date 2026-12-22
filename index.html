@@ -3,57 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Vinyl Collection</title>
+  <title>My Vinyl Collection — Interstellar Shelf</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: #18181b;
-      color: #f4f4f5;
-      margin: 0;
-      padding: 2rem;
-    }
-    h1 { text-align: center; margin-bottom: 0.5rem; }
-    p.subtitle { text-align: center; color: #a1a1aa; margin-bottom: 2rem; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 
-    /* Form to add a new record */
+    body {
+      background-color: #030712;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.12), transparent 42%),
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 25% 65%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 42% 35%, rgba(186,230,253,0.9), transparent),
+        radial-gradient(1px 1px at 58% 75%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 72% 18%, rgba(233,213,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 88% 58%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 95% 88%, rgba(186,230,253,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,255,255,0.55), transparent);
+      background-attachment: fixed;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2.5rem 1.5rem 4rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle drifting star layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 30% 10%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 65% 45%, rgba(125,211,252,0.55), transparent),
+        radial-gradient(1px 1px at 80% 80%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 20% 50%, rgba(216,180,254,0.6), transparent);
+      background-size: 400px 400px;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.5rem;
+      background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+    }
+
+    p.subtitle {
+      color: #94a3b8;
+      margin: 0;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .stats-bar {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Glassmorphic Form */
     .add-form {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.6rem;
       justify-content: center;
       margin-bottom: 3rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
+
     input, button {
-      padding: 0.6rem 1rem;
-      border-radius: 6px;
-      border: 1px solid #3f3f46;
-      background: #27272a;
-      color: #fff;
-      font-size: 0.95rem;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.75);
+      color: #f8fafc;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input[type="color"] { padding: 0.2rem; width: 50px; height: 40px; cursor: pointer; }
-    button {
-      background: #e11d48;
-      border: none;
-      font-weight: 600;
+
+    input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    input[type="color"] {
+      padding: 0.2rem;
+      width: 48px;
+      height: 40px;
       cursor: pointer;
     }
-    button:hover { background: #be123c; }
+
+    button {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
+    }
+
+    button:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.5);
+    }
 
     /* Grid shelf */
     .shelf {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 3rem 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 3.2rem 2rem;
     }
 
     /* Record card container */
     .record-card {
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 190px;
+      height: 190px;
       margin: 0 auto;
       cursor: pointer;
     }
@@ -63,100 +166,203 @@
       position: absolute;
       top: 5px;
       left: 5px;
-      width: 170px;
-      height: 170px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: radial-gradient(circle, #111 28%, #27272a 29%, #111 31%, #18181b 60%, #111 100%);
-      border: 2px solid #09090b;
+      background: radial-gradient(circle, #09090b 28%, #1e293b 29%, #09090b 31%, #0f172a 60%, #020617 100%);
+      border: 2px solid #020617;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
       transition: transform 0.5s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 1;
     }
+
     .vinyl-label {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      border: 2px solid #18181b;
+      border: 2px solid rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .vinyl-hole {
       width: 10px;
       height: 10px;
-      background: #18181b;
+      background: #030712;
       border-radius: 50%;
     }
 
     /* Slide out & spin when active */
     .record-card.open .vinyl-disc {
-      transform: translateX(70px);
+      transform: translateX(74px);
       animation: spin 4s linear infinite;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
+
     @keyframes spin {
-      from { transform: translateX(70px) rotate(0deg); }
-      to { transform: translateX(70px) rotate(360deg); }
+      from { transform: translateX(74px) rotate(0deg); }
+      to { transform: translateX(74px) rotate(360deg); }
     }
 
     /* Album sleeve cover */
     .sleeve {
       position: relative;
-      width: 180px;
-      height: 180px;
-      border-radius: 4px;
+      width: 190px;
+      height: 190px;
+      border-radius: 6px;
       padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       z-index: 2;
-      color: #fff;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+      color: #f8fafc;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
     }
-    .album-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
-    .artist-name { font-size: 0.85rem; opacity: 0.9; margin: 0.2rem 0 0; }
+
+    .record-card:hover .sleeve {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .album-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .artist-name {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      opacity: 0.92;
+      margin: 0.3rem 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .year-tag {
       position: absolute;
       top: 10px;
       right: 10px;
-      font-size: 0.75rem;
-      background: rgba(0,0,0,0.45);
-      padding: 2px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 2px 7px;
       border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
   </style>
 </head>
 <body>
 
-  <h1>My Vinyl Collection</h1>
-  <p class="subtitle">Click any album sleeve to slide out the record.</p>
+  <div class="container">
+    <header>
+      <h1>My Vinyl Collection</h1>
+      <p class="subtitle">Click any album sleeve to slide out the spinning record.</p>
+      <div class="stats-bar" id="countBadge">Loading collection...</div>
+    </header>
 
-  <form class="add-form" id="recordForm">
-    <input type="text" id="titleInput" placeholder="Album title" required>
-    <input type="text" id="artistInput" placeholder="Artist" required>
-    <input type="number" id="yearInput" placeholder="Year" min="1900" max="2030" required>
-    <input type="color" id="colorInput" value="#3b82f6" title="Sleeve color">
-    <button type="submit">Add Vinyl</button>
-  </form>
+    <form class="add-form" id="recordForm">
+      <input type="text" id="titleInput" placeholder="Album title" required>
+      <input type="text" id="artistInput" placeholder="Artist" required>
+      <input type="text" id="yearInput" placeholder="Year (optional)">
+      <input type="color" id="colorInput" value="#38bdf8" title="Sleeve color">
+      <button type="submit">Add Vinyl</button>
+    </form>
 
-  <div class="shelf" id="shelf"></div>
+    <div class="shelf" id="shelf"></div>
+  </div>
 
   <script>
-    // Starter sample records (you can edit or replace these)
     const records = [
-      { title: "Kind of Blue", artist: "Miles Davis", year: 1959, color: "#1d4ed8" },
-      { title: "Rumours", artist: "Fleetwood Mac", year: 1977, color: "#b45309" },
-      { title: "Random Access Memories", artist: "Daft Punk", year: 2013, color: "#3f3f46" },
-      { title: "Abbey Road", artist: "The Beatles", year: 1969, color: "#15803d" }
+      { title: "101 Strings in a Symphony for Lovers", artist: "101 Strings", year: "LP", color: "#0284c7" },
+      { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155" },
+      { title: "Alicia Bridges", artist: "Alicia Bridges", year: "1978", color: "#db2777" },
+      { title: "Scarlatti: Seven Sonatas / Soler: Six Sonatas", artist: "Alicia de Larrocha", year: "LP", color: "#7c3aed" },
+      { title: "Alicia", artist: "Alicia Myers", year: "LP", color: "#c026d3" },
+      { title: "Something About You", artist: "Angela Bofill", year: "LP", color: "#e11d48" },
+      { title: "Let's Keep It That Way", artist: "Anne Murray", year: "1978", color: "#0d9488" },
+      { title: "Greatest Hits (Columbia CS 9812)", artist: "The Buckinghams", year: "LP", color: "#2563eb" },
+      { title: "Now & Then", artist: "Carpenters", year: "LP", color: "#ca8a04" },
+      { title: "Mozart: Symphony No. 38 (\"Prague\") & No. 39 (LDR 71088)", artist: "Chicago Symphony Orchestra / Sir Georg Solti", year: "LP", color: "#4f46e5" },
+      { title: "Johnny B. Goode (Pickwick SPC-3327)", artist: "Chuck Berry", year: "LP", color: "#dc2626" },
+      { title: "The Late, Late Show (Capitol)", artist: "Dakota Staton", year: "LP", color: "#6d28d9" },
+      { title: "Diamond Star Halos", artist: "Def Leppard", year: "LP", color: "#9333ea" },
+      { title: "Baby It's Me", artist: "Diana Ross", year: "LP", color: "#ec4899" },
+      { title: "Four Seasons of Love", artist: "Donna Summer", year: "LP", color: "#ea580c" },
+      { title: "Earl \"Fatha\" Hines (Everest Records FS-246)", artist: "Earl \"Fatha\" Hines", year: "LP", color: "#b45309" },
+      { title: "Elvis: As Recorded at Madison Square Garden", artist: "Elvis Presley", year: "1972", color: "#0ea5e9" },
+      { title: "The Classic Christmas Album (Opaque White Vinyl)", artist: "Elvis Presley", year: "LP", color: "#64748b" },
+      { title: "A Bouquet of Hits", artist: "Ferrante & Teicher", year: "1969", color: "#14b8a6" },
+      { title: "All Alone (Reprise)", artist: "Frank Sinatra", year: "LP", color: "#1d4ed8" },
+      { title: "Ultimate Sinatra", artist: "Frank Sinatra", year: "2015", color: "#3b82f6" },
+      { title: "Octet (Boston Symphony Chamber Players; Nonesuch Digital)", artist: "Franz Schubert", year: "LP", color: "#6366f1" },
+      { title: "Family Library of Great Music: Beethoven (Album 1)", artist: "Funk & Wagnalls", year: "LP", color: "#8b5cf6" },
+      { title: "...And I Mean It!", artist: "Genya Ravan", year: "1979", color: "#be123c" },
+      { title: "Experience Gloria Gaynor", artist: "Gloria Gaynor", year: "LP", color: "#a855f7" },
+      { title: "DISCO4 :: GENERATIONS", artist: "HEALTH", year: "LP", color: "#475569" },
+      { title: "Anthology", artist: "Jackson 5", year: "LP", color: "#d97706" },
+      { title: "The Session (Recorded in London) (2LP)", artist: "Jerry Lee Lewis", year: "2LP", color: "#b91c1c" },
+      { title: "You Light Up My Life", artist: "Johnny Mathis", year: "LP", color: "#0891b2" },
+      { title: "Piano Rags by Scott Joplin (Nonesuch)", artist: "Joshua Rifkin", year: "LP", color: "#059669" },
+      { title: "Piano Rags by Scott Joplin, Volume II (Nonesuch)", artist: "Joshua Rifkin", year: "LP", color: "#047857" },
+      { title: "Who Knows Where the Time Goes", artist: "Judy Collins", year: "1968", color: "#7e22ce" },
+      { title: "Command Performance! Great Dance Hits (CL 2221)", artist: "Les & Larry Elgart", year: "LP", color: "#1e40af" },
+      { title: "Master of Puppets", artist: "Metallica", year: "LP", color: "#991b1b" },
+      { title: "Bobbie Sue", artist: "The Oak Ridge Boys", year: "LP", color: "#65a30d" },
+      { title: "The Dark Side of the Moon", artist: "Pink Floyd", year: "1973", color: "#1e293b" },
+      { title: "Bohemian Rhapsody (The Original Soundtrack)", artist: "Queen", year: "LP", color: "#4338ca" },
+      { title: "Greatest Hits II", artist: "Queen", year: "1991", color: "#1e3a8a" },
+      { title: "Songs for the Deaf", artist: "Queens of the Stone Age", year: "LP", color: "#dc2626" },
+      { title: "The Dude", artist: "Quincy Jones", year: "1981", color: "#f59e0b" },
+      { title: "1935–1977 \"I've been away for awhile now...\"", artist: "Ral Donner", year: "LP", color: "#0369a1" },
+      { title: "Have a Smile with Me (ABC-Paramount ABC-495)", artist: "Ray Charles", year: "LP", color: "#ca8a04" },
+      { title: "Let's Twist Again (Coronet Records CXS 157)", artist: "Robby Robber & The Hi-Jackers", year: "LP", color: "#ea580c" },
+      { title: "Smiler", artist: "Rod Stewart", year: "1974", color: "#16a34a" },
+      { title: "16 Greatest Hits (MCA-37049)", artist: "Steppenwolf", year: "LP", color: "#52525b" },
+      { title: "Adventures in Utopia", artist: "Utopia", year: "LP", color: "#0284c7" },
+      { title: "The World of Val Doonican (Decca)", artist: "Val Doonican", year: "LP", color: "#0f766e" },
+      { title: "My Favorite Chopin (RCA Victor Red Seal)", artist: "Van Cliburn", year: "LP", color: "#be185d" },
+      { title: "The Hustle and Best of Van McCoy", artist: "Van McCoy", year: "LP", color: "#9333ea" },
+      { title: "The Best of Today's Country Hits (2LP, SPCS 33-69)", artist: "Various Artists", year: "2LP", color: "#b45309" },
+      { title: "The Elite", artist: "Various Artists", year: "LP", color: "#3b82f6" },
+      { title: "First Christmas Record for Children (Harmony)", artist: "Various Artists", year: "LP", color: "#15803d" },
+      { title: "Stiffs Live", artist: "Various Artists", year: "LP", color: "#e11d48" },
+      { title: "Nimrods: The Soundtrack", artist: "Various Artists / Green Day", year: "LP", color: "#4d7c0f" },
+      { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626" },
+      { title: "Quintet in G Minor (K.516) (Griller Quartet; London ffrr)", artist: "Wolfgang Amadeus Mozart", year: "LP", color: "#4f46e5" },
+      // Time-Life Records: Great Men of Music
+      { title: "Great Men of Music: Béla Bartók", artist: "Time-Life Records", year: "Box", color: "#5b21b6" },
+      { title: "Great Men of Music: Ludwig van Beethoven", artist: "Time-Life Records", year: "Box", color: "#6d28d9" },
+      { title: "Great Men of Music: Franz Joseph Haydn", artist: "Time-Life Records", year: "Box", color: "#7c3aed" },
+      { title: "Great Men of Music: Gustav Mahler", artist: "Time-Life Records", year: "Box", color: "#4338ca" },
+      { title: "Great Men of Music: Wolfgang Amadeus Mozart", artist: "Time-Life Records", year: "Box", color: "#3730a3" },
+      { title: "Great Men of Music: Franz Schubert", artist: "Time-Life Records", year: "Box", color: "#1d4ed8" },
+      { title: "Great Men of Music: Richard Strauss", artist: "Time-Life Records", year: "Box", color: "#0369a1" }
     ];
 
     const shelf = document.getElementById("shelf");
     const form = document.getElementById("recordForm");
+    const countBadge = document.getElementById("countBadge");
 
     function renderShelf() {
       shelf.innerHTML = "";
+      countBadge.textContent = `${records.length} Records in Orbit`;
+
       records.forEach((rec) => {
         const card = document.createElement("div");
         card.className = "record-card";
@@ -166,10 +372,10 @@
               <div class="vinyl-hole"></div>
             </div>
           </div>
-          <div class="sleeve" style="background: linear-gradient(135deg, ${rec.color}, #18181b);">
-            <span class="year-tag">${rec.year}</span>
-            <p class="album-title">${rec.title}</p>
-            <p class="artist-name">${rec.artist}</p>
+          <div class="sleeve" style="background: linear-gradient(145deg, ${rec.color}cc, #020617 92%);">
+            <span class="year-tag">${rec.year || "LP"}</span>
+            <p class="album-title" title="${rec.title.replace(/"/g, '&quot;')}">${rec.title}</p>
+            <p class="artist-name" title="${rec.artist.replace(/"/g, '&quot;')}">${rec.artist}</p>
           </div>
         `;
         card.addEventListener("click", () => {
@@ -181,13 +387,14 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      records.push({
+      records.unshift({
         title: document.getElementById("titleInput").value.trim(),
         artist: document.getElementById("artistInput").value.trim(),
-        year: document.getElementById("yearInput").value,
+        year: document.getElementById("yearInput").value.trim() || "LP",
         color: document.getElementById("colorInput").value
       });
       form.reset();
+      document.getElementById("colorInput").value = "#38bdf8";
       renderShelf();
     });
 
