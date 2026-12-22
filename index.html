@@ -29,6 +29,7 @@
       overflow-x: hidden;
     }
 
+    /* Subtle drifting star layer */
     body::before {
       content: "";
       position: fixed;
@@ -49,6 +50,101 @@
       to { opacity: 1; }
     }
 
+    /* Interactive Space Layer (Endurance Station + Gliding Rocket) */
+    .space-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Rotating Endurance-style ring station */
+    .endurance-station {
+      position: absolute;
+      top: 10%;
+      right: 5%;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 4px dashed rgba(226, 232, 240, 0.22);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.14), inset 0 0 20px rgba(56, 189, 248, 0.08);
+      animation: rotateStation 45s linear infinite;
+      opacity: 0.72;
+    }
+
+    .endurance-station::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .endurance-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      opacity: 0.35;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+    }
+
+    .endurance-arm {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: rgba(203, 213, 225, 0.2);
+      transform: translate(-50%, -50%);
+    }
+
+    .endurance-arm.vertical {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    @keyframes rotateStation {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Gliding Ranger / Rocket across the background */
+    .space-rocket {
+      position: absolute;
+      bottom: 18%;
+      left: -120px;
+      display: flex;
+      align-items: center;
+      opacity: 0.78;
+      animation: flyAcross 26s linear infinite;
+    }
+
+    .rocket-body {
+      font-size: 1.9rem;
+      transform: rotate(45deg);
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
+    }
+
+    .rocket-trail {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(to left, rgba(56, 189, 248, 0.75), rgba(168, 85, 247, 0.25), transparent);
+      margin-right: -4px;
+      border-radius: 2px;
+    }
+
+    @keyframes flyAcross {
+      0% { transform: translate(-120px, 60px); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translate(calc(100vw + 220px), -220px); opacity: 0; }
+    }
+
     .container {
       position: relative;
       z-index: 1;
@@ -58,7 +154,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1.8rem;
     }
 
     h1 {
@@ -91,6 +187,63 @@
       backdrop-filter: blur(8px);
     }
 
+    /* TARS Search Bar */
+    .tars-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 680px;
+      margin: 0 auto 1.6rem;
+      padding: 0.7rem 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+    }
+
+    .tars-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(124, 58, 237, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    .tars-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      padding: 0.3rem;
+      outline: none;
+    }
+
+    .tars-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .tars-clear {
+      background: rgba(51, 65, 85, 0.6);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+    }
+    .tars-clear:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #fff;
+    }
+
     .add-form {
       display: flex;
       flex-wrap: wrap;
@@ -106,7 +259,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    input, button, .file-btn {
+    .add-form input, .add-form button, .file-btn {
       padding: 0.65rem 1rem;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.3);
@@ -117,7 +270,7 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus {
+    .add-form input:focus {
       border-color: #38bdf8;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
@@ -140,7 +293,7 @@
     .file-btn:hover { background: rgba(14, 165, 233, 0.15); }
     .file-btn input[type="file"] { display: none; }
 
-    button {
+    .add-form button {
       background: linear-gradient(135deg, #0ea5e9, #7c3aed);
       border: none;
       font-weight: 600;
@@ -148,7 +301,7 @@
       cursor: pointer;
       box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
     }
-    button:hover {
+    .add-form button:hover {
       filter: brightness(1.12);
       box-shadow: 0 0 22px rgba(124, 58, 237, 0.5);
     }
@@ -157,6 +310,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 3.2rem 2rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #94a3b8;
+      font-size: 1rem;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
     }
 
     .record-card {
@@ -232,6 +396,7 @@
       overflow: hidden;
       background-size: cover;
       background-position: center;
+      background-color: #0f172a;
     }
 
     .sleeve.has-cover::after {
@@ -318,12 +483,38 @@
 </head>
 <body>
 
+  <!-- Animated Interstellar Background -->
+  <div class="space-layer" aria-hidden="true">
+    <div class="endurance-station">
+      <div class="endurance-arm"></div>
+      <div class="endurance-arm vertical"></div>
+      <div class="endurance-core"></div>
+    </div>
+    <div class="space-rocket">
+      <div class="rocket-trail"></div>
+      <div class="rocket-body">🚀</div>
+    </div>
+  </div>
+
   <div class="container">
     <header>
       <h1>My Vinyl Collection</h1>
       <p class="subtitle">Click a sleeve to spin the record. Hover a sleeve to upload a cover photo.</p>
       <div class="stats-bar" id="countBadge">Loading collection...</div>
     </header>
+
+    <!-- TARS Search Bar -->
+    <div class="tars-bar">
+      <span class="tars-badge">TARS</span>
+      <input
+        type="text"
+        id="tarsInput"
+        class="tars-input"
+        placeholder="Ask TARS to locate an album, artist, or year..."
+        autocomplete="off"
+      >
+      <button type="button" id="tarsClear" class="tars-clear">Clear</button>
+    </div>
 
     <form class="add-form" id="recordForm">
       <input type="text" id="titleInput" placeholder="Album title" required>
@@ -343,23 +534,23 @@
   <input type="file" id="rowCoverInput" accept="image/*" style="display: none;">
 
   <script>
-    // Bumped to v3 so your browser automatically loads the new GitHub image paths
-    const STORAGE_KEY = "my_vinyl_collection_v3";
+    // Bumped to v4 so your browser loads the updated .jpeg paths automatically
+    const STORAGE_KEY = "my_vinyl_collection_v4";
 
     const starterRecords = [
       { title: "101 Strings in a Symphony for Lovers", artist: "101 Strings", year: "LP", color: "#0284c7" },
-      { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155", cover: "images/acdc-back-in-black.jpg" },
+      { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155", cover: "images/acdc-back-in-black.jpeg" },
       { title: "Alicia Bridges", artist: "Alicia Bridges", year: "1978", color: "#db2777" },
-      { title: "Scarlatti: Seven Sonatas / Soler: Six Sonatas", artist: "Alicia de Larrocha", year: "LP", color: "#7c3aed", cover: "images/alicia-de-larrocha-scarlatti-soler.jpg" },
+      { title: "Scarlatti: Seven Sonatas / Soler: Six Sonatas", artist: "Alicia de Larrocha", year: "LP", color: "#7c3aed", cover: "images/alicia-de-larrocha-scarlatti-soler.jpeg" },
       { title: "Alicia", artist: "Alicia Myers", year: "LP", color: "#c026d3" },
       { title: "Something About You", artist: "Angela Bofill", year: "LP", color: "#e11d48" },
       { title: "Let's Keep It That Way", artist: "Anne Murray", year: "1978", color: "#0d9488" },
       { title: "Greatest Hits (Columbia CS 9812)", artist: "The Buckinghams", year: "LP", color: "#2563eb" },
       { title: "Now & Then", artist: "Carpenters", year: "LP", color: "#ca8a04" },
-      { title: "Mozart: Symphony No. 38 (\"Prague\") & No. 39 (LDR 71088)", artist: "Chicago Symphony Orchestra / Sir Georg Solti", year: "LP", color: "#4f46e5", cover: "images/mozart-solti-chicago.jpg" },
+      { title: "Mozart: Symphony No. 38 (\"Prague\") & No. 39 (LDR 71088)", artist: "Chicago Symphony Orchestra / Sir Georg Solti", year: "LP", color: "#4f46e5", cover: "images/mozart-solti-chicago.jpeg" },
       { title: "Johnny B. Goode (Pickwick SPC-3327)", artist: "Chuck Berry", year: "LP", color: "#dc2626" },
       { title: "The Late, Late Show (Capitol)", artist: "Dakota Staton", year: "LP", color: "#6d28d9" },
-      { title: "Diamond Star Halos", artist: "Def Leppard", year: "LP", color: "#9333ea", cover: "images/def-leppard-diamond-star-halos.jpg" },
+      { title: "Diamond Star Halos", artist: "Def Leppard", year: "LP", color: "#9333ea", cover: "images/def-leppard-diamond-star-halos.jpeg" },
       { title: "Baby It's Me", artist: "Diana Ross", year: "LP", color: "#ec4899" },
       { title: "Four Seasons of Love", artist: "Donna Summer", year: "LP", color: "#ea580c" },
       { title: "Earl \"Fatha\" Hines (Everest Records FS-246)", artist: "Earl \"Fatha\" Hines", year: "LP", color: "#b45309" },
@@ -369,10 +560,10 @@
       { title: "All Alone (Reprise)", artist: "Frank Sinatra", year: "LP", color: "#1d4ed8" },
       { title: "Ultimate Sinatra", artist: "Frank Sinatra", year: "2015", color: "#3b82f6" },
       { title: "Octet (Boston Symphony Chamber Players; Nonesuch Digital)", artist: "Franz Schubert", year: "LP", color: "#6366f1" },
-      { title: "Family Library of Great Music: Beethoven (Album 1)", artist: "Funk & Wagnalls", year: "LP", color: "#8b5cf6", cover: "images/funk-wagnalls-beethoven.jpg" },
+      { title: "Family Library of Great Music: Beethoven (Album 1)", artist: "Funk & Wagnalls", year: "LP", color: "#8b5cf6", cover: "images/funk-wagnalls-beethoven.jpeg" },
       { title: "...And I Mean It!", artist: "Genya Ravan", year: "1979", color: "#be123c" },
       { title: "Experience Gloria Gaynor", artist: "Gloria Gaynor", year: "LP", color: "#a855f7" },
-      { title: "DISCO4 :: GENERATIONS", artist: "HEALTH", year: "LP", color: "#475569", cover: "images/health-disco4-generations.jpg" },
+      { title: "DISCO4 :: GENERATIONS", artist: "HEALTH", year: "LP", color: "#475569", cover: "images/health-disco4-generations.jpeg" },
       { title: "Anthology", artist: "Jackson 5", year: "LP", color: "#d97706" },
       { title: "The Session (Recorded in London) (2LP)", artist: "Jerry Lee Lewis", year: "2LP", color: "#b91c1c" },
       { title: "You Light Up My Life", artist: "Johnny Mathis", year: "LP", color: "#0891b2" },
@@ -380,15 +571,15 @@
       { title: "Piano Rags by Scott Joplin, Volume II (Nonesuch)", artist: "Joshua Rifkin", year: "LP", color: "#047857" },
       { title: "Who Knows Where the Time Goes", artist: "Judy Collins", year: "1968", color: "#7e22ce" },
       { title: "Command Performance! Great Dance Hits (CL 2221)", artist: "Les & Larry Elgart", year: "LP", color: "#1e40af" },
-      { title: "Master of Puppets", artist: "Metallica", year: "LP", color: "#991b1b", cover: "images/metallica-master-of-puppets.jpg" },
+      { title: "Master of Puppets", artist: "Metallica", year: "LP", color: "#991b1b", cover: "images/metallica-master-of-puppets.jpeg" },
       { title: "Bobbie Sue", artist: "The Oak Ridge Boys", year: "LP", color: "#65a30d" },
       { title: "The Dark Side of the Moon", artist: "Pink Floyd", year: "1973", color: "#1e293b" },
-      { title: "Bohemian Rhapsody (The Original Soundtrack)", artist: "Queen", year: "LP", color: "#4338ca", cover: "images/queen-bohemian-rhapsody.jpg" },
+      { title: "Bohemian Rhapsody (The Original Soundtrack)", artist: "Queen", year: "LP", color: "#4338ca", cover: "images/queen-bohemian-rhapsody.jpeg" },
       { title: "Greatest Hits II", artist: "Queen", year: "1991", color: "#1e3a8a" },
-      { title: "Songs for the Deaf", artist: "Queens of the Stone Age", year: "LP", color: "#dc2626", cover: "images/queens-of-the-stone-age-songs-for-the-deaf.jpg" },
+      { title: "Songs for the Deaf", artist: "Queens of the Stone Age", year: "LP", color: "#dc2626", cover: "images/queens-of-the-stone-age-songs-for-the-deaf.jpeg" },
       { title: "The Dude", artist: "Quincy Jones", year: "1981", color: "#f59e0b" },
       { title: "1935–1977 \"I've been away for awhile now...\"", artist: "Ral Donner", year: "LP", color: "#0369a1" },
-      { title: "Have a Smile with Me (ABC-Paramount ABC-495)", artist: "Ray Charles", year: "LP", color: "#ca8a04", cover: "images/ray-charles-have-a-smile.jpg" },
+      { title: "Have a Smile with Me (ABC-Paramount ABC-495)", artist: "Ray Charles", year: "LP", color: "#ca8a04", cover: "images/ray-charles-have-a-smile.jpeg" },
       { title: "Let's Twist Again (Coronet Records CXS 157)", artist: "Robby Robber & The Hi-Jackers", year: "LP", color: "#ea580c" },
       { title: "Smiler", artist: "Rod Stewart", year: "1974", color: "#16a34a" },
       { title: "16 Greatest Hits (MCA-37049)", artist: "Steppenwolf", year: "LP", color: "#52525b" },
@@ -401,7 +592,7 @@
       { title: "First Christmas Record for Children (Harmony)", artist: "Various Artists", year: "LP", color: "#15803d" },
       { title: "Stiffs Live", artist: "Various Artists", year: "LP", color: "#e11d48" },
       { title: "Nimrods: The Soundtrack", artist: "Various Artists / Green Day", year: "LP", color: "#4d7c0f" },
-      { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626", cover: "images/white-stripes-elephant.jpg" },
+      { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626", cover: "images/white-stripes-elephant.jpeg" },
       { title: "Quintet in G Minor (K.516) (Griller Quartet; London ffrr)", artist: "Wolfgang Amadeus Mozart", year: "LP", color: "#4f46e5" },
       { title: "Great Men of Music: Béla Bartók", artist: "Time-Life Records", year: "Box", color: "#5b21b6" },
       { title: "Great Men of Music: Ludwig van Beethoven", artist: "Time-Life Records", year: "Box", color: "#6d28d9" },
@@ -422,6 +613,8 @@
     const coverInput = document.getElementById("coverInput");
     const formPhotoLabel = document.getElementById("formPhotoLabel");
     const rowCoverInput = document.getElementById("rowCoverInput");
+    const tarsInput = document.getElementById("tarsInput");
+    const tarsClear = document.getElementById("tarsClear");
 
     function loadRecords() {
       try {
@@ -485,11 +678,43 @@
       rowCoverInput.value = "";
     });
 
+    tarsInput.addEventListener("input", () => {
+      tarsClear.style.display = tarsInput.value.trim() ? "inline-block" : "none";
+      renderShelf();
+    });
+
+    tarsClear.addEventListener("click", () => {
+      tarsInput.value = "";
+      tarsClear.style.display = "none";
+      tarsInput.focus();
+      renderShelf();
+    });
+
     function renderShelf() {
       shelf.innerHTML = "";
-      countBadge.textContent = `${records.length} Records in Orbit`;
+      const query = tarsInput.value.trim().toLowerCase();
 
-      records.forEach((rec, index) => {
+      const filtered = records
+        .map((rec, index) => ({ rec, index }))
+        .filter(({ rec }) => {
+          if (!query) return true;
+          return (
+            rec.title.toLowerCase().includes(query) ||
+            rec.artist.toLowerCase().includes(query) ||
+            (rec.year && rec.year.toLowerCase().includes(query))
+          );
+        });
+
+      countBadge.textContent = query
+        ? `TARS found ${filtered.length} of ${records.length} Records`
+        : `${records.length} Records in Orbit`;
+
+      if (filtered.length === 0) {
+        shelf.innerHTML = `<div class="empty-state">TARS: No matching vinyl found in orbit for "<strong>${query}</strong>".</div>`;
+        return;
+      }
+
+      filtered.forEach(({ rec, index }) => {
         const card = document.createElement("div");
         card.className = "record-card";
 
