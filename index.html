@@ -29,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle drifting star layer */
     body::before {
       content: "";
       position: fixed;
@@ -77,7 +76,6 @@
       color: #94a3b8;
       margin: 0;
       font-size: 0.98rem;
-      letter-spacing: 0.02em;
     }
 
     .stats-bar {
@@ -99,6 +97,7 @@
       flex-wrap: wrap;
       gap: 0.6rem;
       justify-content: center;
+      align-items: center;
       margin-bottom: 3rem;
       padding: 1rem;
       background: rgba(15, 23, 42, 0.55);
@@ -108,7 +107,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    input, button {
+    input, button, .file-btn {
       padding: 0.65rem 1rem;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.3);
@@ -129,6 +128,21 @@
       width: 48px;
       height: 40px;
       cursor: pointer;
+    }
+
+    .file-btn {
+      cursor: pointer;
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .file-btn:hover {
+      background: rgba(14, 165, 233, 0.15);
+    }
+    .file-btn input[type="file"] {
+      display: none;
     }
 
     button {
@@ -187,6 +201,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      background-size: cover;
+      background-position: center;
     }
 
     .vinyl-hole {
@@ -196,7 +212,6 @@
       border-radius: 50%;
     }
 
-    /* Slide out & spin when active */
     .record-card.open .vinyl-disc {
       transform: translateX(74px);
       animation: spin 4s linear infinite;
@@ -222,9 +237,26 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       z-index: 2;
       color: #f8fafc;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
       transition: transform 0.25s ease, border-color 0.25s ease;
       overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Dark fade at the bottom so text stays readable over photos */
+    .sleeve.has-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.15) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sleeve-info {
+      position: relative;
+      z-index: 2;
     }
 
     .record-card:hover .sleeve {
@@ -234,7 +266,7 @@
 
     .album-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.25;
       margin: 0;
       display: -webkit-box;
@@ -244,10 +276,10 @@
     }
 
     .artist-name {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #e2e8f0;
       opacity: 0.92;
-      margin: 0.3rem 0 0;
+      margin: 0.25rem 0 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -257,13 +289,51 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      font-size: 0.72rem;
+      z-index: 3;
+      font-size: 0.7rem;
       font-weight: 600;
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 2px 7px;
       border-radius: 4px;
       backdrop-filter: blur(4px);
+    }
+
+    /* Hover buttons to upload/clear cover photos */
+    .cover-actions {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 4;
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .record-card:hover .cover-actions,
+    .record-card:focus-within .cover-actions {
+      opacity: 1;
+    }
+
+    .mini-btn {
+      background: rgba(2, 6, 23, 0.82);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .mini-btn:hover {
+      background: rgba(14, 165, 233, 0.35);
+    }
+    .mini-btn.remove {
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+    }
+    .mini-btn.remove:hover {
+      background: rgba(225, 29, 72, 0.45);
     }
   </style>
 </head>
@@ -272,7 +342,7 @@
   <div class="container">
     <header>
       <h1>My Vinyl Collection</h1>
-      <p class="subtitle">Click any album sleeve to slide out the spinning record.</p>
+      <p class="subtitle">Click a sleeve to spin the record. Hover a sleeve to upload a cover photo (auto-cropped to square).</p>
       <div class="stats-bar" id="countBadge">Loading collection...</div>
     </header>
 
@@ -280,15 +350,24 @@
       <input type="text" id="titleInput" placeholder="Album title" required>
       <input type="text" id="artistInput" placeholder="Artist" required>
       <input type="text" id="yearInput" placeholder="Year (optional)">
-      <input type="color" id="colorInput" value="#38bdf8" title="Sleeve color">
+      <input type="color" id="colorInput" value="#38bdf8" title="Sleeve fallback color">
+      <label class="file-btn" title="Upload or take a photo of the cover">
+        <span id="formPhotoLabel">📷 Cover Photo</span>
+        <input type="file" id="coverInput" accept="image/*">
+      </label>
       <button type="submit">Add Vinyl</button>
     </form>
 
     <div class="shelf" id="shelf"></div>
   </div>
 
+  <!-- Hidden file input reused when clicking the Cover button on any existing sleeve -->
+  <input type="file" id="rowCoverInput" accept="image/*" style="display: none;">
+
   <script>
-    const records = [
+    const STORAGE_KEY = "my_vinyl_collection_v2";
+
+    const starterRecords = [
       { title: "101 Strings in a Symphony for Lovers", artist: "101 Strings", year: "LP", color: "#0284c7" },
       { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155" },
       { title: "Alicia Bridges", artist: "Alicia Bridges", year: "1978", color: "#db2777" },
@@ -345,7 +424,6 @@
       { title: "Nimrods: The Soundtrack", artist: "Various Artists / Green Day", year: "LP", color: "#4d7c0f" },
       { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626" },
       { title: "Quintet in G Minor (K.516) (Griller Quartet; London ffrr)", artist: "Wolfgang Amadeus Mozart", year: "LP", color: "#4f46e5" },
-      // Time-Life Records: Great Men of Music
       { title: "Great Men of Music: Béla Bartók", artist: "Time-Life Records", year: "Box", color: "#5b21b6" },
       { title: "Great Men of Music: Ludwig van Beethoven", artist: "Time-Life Records", year: "Box", color: "#6d28d9" },
       { title: "Great Men of Music: Franz Joseph Haydn", artist: "Time-Life Records", year: "Box", color: "#7c3aed" },
@@ -355,45 +433,163 @@
       { title: "Great Men of Music: Richard Strauss", artist: "Time-Life Records", year: "Box", color: "#0369a1" }
     ];
 
+    let records = loadRecords();
+    let pendingUploadIndex = null;
+    let pendingFormCover = null;
+
     const shelf = document.getElementById("shelf");
     const form = document.getElementById("recordForm");
     const countBadge = document.getElementById("countBadge");
+    const coverInput = document.getElementById("coverInput");
+    const formPhotoLabel = document.getElementById("formPhotoLabel");
+    const rowCoverInput = document.getElementById("rowCoverInput");
+
+    function loadRecords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (err) {
+        console.warn("Could not read saved records:", err);
+      }
+      return starterRecords;
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (err) {
+        alert("Browser storage is full! Try removing a few cover photos or using smaller images.");
+      }
+    }
+
+    // Auto-crops any uploaded photo to a centered 360x360 square and compresses it
+    function processImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 360;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            // Center square crop
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Handle photo chosen in the "Add Vinyl" form
+    coverInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      pendingFormCover = await processImageFile(file);
+      formPhotoLabel.textContent = "✅ Photo Ready";
+    });
+
+    // Handle photo chosen for an existing sleeve
+    rowCoverInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || pendingUploadIndex === null) return;
+      records[pendingUploadIndex].cover = await processImageFile(file);
+      saveRecords();
+      renderShelf();
+      pendingUploadIndex = null;
+      rowCoverInput.value = "";
+    });
 
     function renderShelf() {
       shelf.innerHTML = "";
       countBadge.textContent = `${records.length} Records in Orbit`;
 
-      records.forEach((rec) => {
+      records.forEach((rec, index) => {
         const card = document.createElement("div");
         card.className = "record-card";
+
+        const hasCover = Boolean(rec.cover);
+        const sleeveBg = hasCover
+          ? `url('${rec.cover}')`
+          : `linear-gradient(145deg, ${rec.color}cc, #020617 92%)`;
+
+        const labelBg = hasCover
+          ? `url('${rec.cover}')`
+          : rec.color;
+
         card.innerHTML = `
           <div class="vinyl-disc">
-            <div class="vinyl-label" style="background: ${rec.color};">
+            <div class="vinyl-label" style="background: ${labelBg}; background-size: cover; background-position: center;">
               <div class="vinyl-hole"></div>
             </div>
           </div>
-          <div class="sleeve" style="background: linear-gradient(145deg, ${rec.color}cc, #020617 92%);">
+          <div class="sleeve ${hasCover ? "has-cover" : ""}" style="background-image: ${sleeveBg};">
+            <div class="cover-actions">
+              <button type="button" class="mini-btn upload-btn" title="Upload or take cover photo">📷 Cover</button>
+              ${hasCover ? `<button type="button" class="mini-btn remove remove-btn" title="Remove cover photo">✕</button>` : ""}
+            </div>
             <span class="year-tag">${rec.year || "LP"}</span>
-            <p class="album-title" title="${rec.title.replace(/"/g, '&quot;')}">${rec.title}</p>
-            <p class="artist-name" title="${rec.artist.replace(/"/g, '&quot;')}">${rec.artist}</p>
+            <div class="sleeve-info">
+              <p class="album-title" title="${rec.title.replace(/"/g, '&quot;')}">${rec.title}</p>
+              <p class="artist-name" title="${rec.artist.replace(/"/g, '&quot;')}">${rec.artist}</p>
+            </div>
           </div>
         `;
-        card.addEventListener("click", () => {
+
+        // Toggle spinning record when clicking the card
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".cover-actions")) return;
           card.classList.toggle("open");
         });
+
+        // Upload photo for this specific record
+        card.querySelector(".upload-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          pendingUploadIndex = index;
+          rowCoverInput.click();
+        });
+
+        // Remove photo if present
+        const removeBtn = card.querySelector(".remove-btn");
+        if (removeBtn) {
+          removeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            delete records[index].cover;
+            saveRecords();
+            renderShelf();
+          });
+        }
+
         shelf.appendChild(card);
       });
     }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      records.unshift({
+      const newRecord = {
         title: document.getElementById("titleInput").value.trim(),
         artist: document.getElementById("artistInput").value.trim(),
         year: document.getElementById("yearInput").value.trim() || "LP",
         color: document.getElementById("colorInput").value
-      });
+      };
+      if (pendingFormCover) {
+        newRecord.cover = pendingFormCover;
+      }
+      records.unshift(newRecord);
+      saveRecords();
       form.reset();
+      pendingFormCover = null;
+      formPhotoLabel.textContent = "📷 Cover Photo";
       document.getElementById("colorInput").value = "#38bdf8";
       renderShelf();
     });
