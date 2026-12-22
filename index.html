@@ -29,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle drifting star layer */
     body::before {
       content: "";
       position: fixed;
@@ -50,16 +49,15 @@
       to { opacity: 1; }
     }
 
-    /* Interactive Space Layer (Endurance Station + Gliding Rocket) */
+    /* Interactive Space Layer */
     .space-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 2;
       overflow: hidden;
     }
 
-    /* Rotating Endurance-style ring station */
     .endurance-station {
       position: absolute;
       top: 10%;
@@ -72,7 +70,6 @@
       animation: rotateStation 45s linear infinite;
       opacity: 0.72;
     }
-
     .endurance-station::before {
       content: "";
       position: absolute;
@@ -80,7 +77,6 @@
       border-radius: 50%;
       border: 2px solid rgba(148, 163, 184, 0.18);
     }
-
     .endurance-core {
       position: absolute;
       top: 50%;
@@ -93,7 +89,6 @@
       transform: translate(-50%, -50%);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
     }
-
     .endurance-arm {
       position: absolute;
       top: 50%;
@@ -103,33 +98,38 @@
       background: rgba(203, 213, 225, 0.2);
       transform: translate(-50%, -50%);
     }
-
-    .endurance-arm.vertical {
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
+    .endurance-arm.vertical { transform: translate(-50%, -50%) rotate(90deg); }
 
     @keyframes rotateStation {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    /* Gliding Ranger / Rocket across the background */
+    /* Clickable Rocket that launches into the Future Wishlist */
     .space-rocket {
-      position: absolute;
+      position: fixed;
       bottom: 18%;
       left: -120px;
       display: flex;
       align-items: center;
-      opacity: 0.78;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 30;
+      background: none;
+      border: none;
+      padding: 0.4rem;
       animation: flyAcross 26s linear infinite;
+      transition: transform 0.2s ease;
     }
-
+    .space-rocket:hover {
+      animation-play-state: paused;
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.95));
+    }
     .rocket-body {
-      font-size: 1.9rem;
+      font-size: 2.1rem;
       transform: rotate(45deg);
       filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
     }
-
     .rocket-trail {
       width: 90px;
       height: 2px;
@@ -137,24 +137,41 @@
       margin-right: -4px;
       border-radius: 2px;
     }
+    .rocket-label {
+      position: absolute;
+      top: -22px;
+      right: -10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .space-rocket:hover .rocket-label { opacity: 1; }
 
     @keyframes flyAcross {
       0% { transform: translate(-120px, 60px); opacity: 0; }
-      10% { opacity: 0.85; }
-      90% { opacity: 0.85; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
       100% { transform: translate(calc(100vw + 220px), -220px); opacity: 0; }
     }
 
     .container {
       position: relative;
-      z-index: 1;
+      z-index: 5;
       max-width: 1200px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
     }
 
     h1 {
@@ -174,17 +191,42 @@
       font-size: 0.98rem;
     }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
     .stats-bar {
       display: inline-block;
-      margin-top: 0.9rem;
-      padding: 0.35rem 0.9rem;
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       letter-spacing: 0.05em;
       backdrop-filter: blur(8px);
+    }
+
+    .warp-btn {
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(168, 85, 247, 0.35));
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #f5d0fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .warp-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
     /* TARS Search Bar */
@@ -224,10 +266,7 @@
       padding: 0.3rem;
       outline: none;
     }
-
-    .tars-input::placeholder {
-      color: #94a3b8;
-    }
+    .tars-input::placeholder { color: #94a3b8; }
 
     .tars-clear {
       background: rgba(51, 65, 85, 0.6);
@@ -239,10 +278,7 @@
       cursor: pointer;
       display: none;
     }
-    .tars-clear:hover {
-      background: rgba(56, 189, 248, 0.25);
-      color: #fff;
-    }
+    .tars-clear:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
 
     .add-form {
       display: flex;
@@ -306,6 +342,19 @@
       box-shadow: 0 0 22px rgba(124, 58, 237, 0.5);
     }
 
+    .section-banner {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: rgba(88, 28, 135, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #e9d5ff;
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+
     .shelf {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -365,17 +414,6 @@
       height: 10px;
       background: #030712;
       border-radius: 50%;
-    }
-
-    .record-card.open .vinyl-disc {
-      transform: translateX(74px);
-      animation: spin 4s linear infinite;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
-    }
-
-    @keyframes spin {
-      from { transform: translateX(74px) rotate(0deg); }
-      to { transform: translateX(74px) rotate(360deg); }
     }
 
     .sleeve {
@@ -479,6 +517,142 @@
       color: #fecdd3;
     }
     .mini-btn.remove:hover { background: rgba(225, 29, 72, 0.45); }
+
+    /* Zero-Gravity Floating Spotlight Overlay */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .spotlight-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spotlight-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      max-width: 760px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.22), 0 24px 50px rgba(0, 0, 0, 0.85);
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.35s ease;
+    }
+    .spotlight-backdrop.active .spotlight-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .float-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin-right: 40px;
+      animation: zeroGravity 5s ease-in-out infinite alternate;
+    }
+    @keyframes zeroGravity {
+      from { transform: translateY(-8px) rotate(-1.5deg); }
+      to { transform: translateY(10px) rotate(1.5deg); }
+    }
+
+    .float-disc {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #09090b 28%, #1e293b 29%, #09090b 31%, #0f172a 60%, #020617 100%);
+      border: 2px solid #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(88px);
+      animation: spinFloat 4.5s linear infinite;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.4);
+      z-index: 1;
+    }
+    @keyframes spinFloat {
+      from { transform: translateX(88px) rotate(0deg); }
+      to { transform: translateX(88px) rotate(360deg); }
+    }
+
+    .float-sleeve {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+      background-color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+    }
+
+    .spotlight-details {
+      flex: 1;
+      min-width: 240px;
+    }
+    .spotlight-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+    .spotlight-details h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+    .spotlight-details p {
+      margin: 0 0 1.4rem;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .spotlight-btn {
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .spotlight-btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      color: #fff;
+    }
+    .spotlight-btn.secondary {
+      background: rgba(51, 65, 85, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+    }
   </style>
 </head>
 <body>
@@ -490,17 +664,23 @@
       <div class="endurance-arm vertical"></div>
       <div class="endurance-core"></div>
     </div>
-    <div class="space-rocket">
-      <div class="rocket-trail"></div>
-      <div class="rocket-body">🚀</div>
-    </div>
   </div>
+
+  <!-- Clickable Rocket -> Launches to Future Wishlist -->
+  <button type="button" class="space-rocket" id="rocketBtn" title="Click to jump to your Future Wishlist!">
+    <span class="rocket-label">Future Wishlist →</span>
+    <span class="rocket-trail"></span>
+    <span class="rocket-body">🚀</span>
+  </button>
 
   <div class="container">
     <header>
-      <h1>My Vinyl Collection</h1>
-      <p class="subtitle">Click a sleeve to spin the record. Hover a sleeve to upload a cover photo.</p>
-      <div class="stats-bar" id="countBadge">Loading collection...</div>
+      <h1 id="pageTitle">My Vinyl Collection</h1>
+      <p class="subtitle" id="pageSubtitle">Click any sleeve to float it in zero-gravity. Click the flying rocket 🚀 to visit your Future Wishlist.</p>
+      <div class="header-actions">
+        <div class="stats-bar" id="countBadge">Loading collection...</div>
+        <button type="button" class="warp-btn" id="toggleSectorBtn">🚀 Jump to Future Wishlist</button>
+      </div>
     </header>
 
     <!-- TARS Search Bar -->
@@ -516,26 +696,64 @@
       <button type="button" id="tarsClear" class="tars-clear">Clear</button>
     </div>
 
-    <form class="add-form" id="recordForm">
-      <input type="text" id="titleInput" placeholder="Album title" required>
-      <input type="text" id="artistInput" placeholder="Artist" required>
-      <input type="text" id="yearInput" placeholder="Year (optional)">
-      <input type="color" id="colorInput" value="#38bdf8" title="Sleeve fallback color">
-      <label class="file-btn" title="Upload or take a photo of the cover">
-        <span id="formPhotoLabel">📷 Cover Photo</span>
-        <input type="file" id="coverInput" accept="image/*">
-      </label>
-      <button type="submit">Add Vinyl</button>
-    </form>
+    <!-- MAIN COLLECTION VIEW -->
+    <div id="collectionView">
+      <form class="add-form" id="recordForm">
+        <input type="text" id="titleInput" placeholder="Album title" required>
+        <input type="text" id="artistInput" placeholder="Artist" required>
+        <input type="text" id="yearInput" placeholder="Year (optional)">
+        <input type="color" id="colorInput" value="#38bdf8" title="Sleeve fallback color">
+        <label class="file-btn" title="Upload or take a photo of the cover">
+          <span id="formPhotoLabel">📷 Cover Photo</span>
+          <input type="file" id="coverInput" accept="image/*">
+        </label>
+        <button type="submit">Add Vinyl</button>
+      </form>
+      <div class="shelf" id="shelf"></div>
+    </div>
 
-    <div class="shelf" id="shelf"></div>
+    <!-- FUTURE WISHLIST VIEW -->
+    <div id="wishlistView" class="hidden">
+      <div class="section-banner">
+        Future Sector — Add vinyls you want to find later. When you get one, click it and choose <strong>Move to Collection</strong>.
+      </div>
+      <form class="add-form" id="wishForm">
+        <input type="text" id="wishTitleInput" placeholder="Wanted album title" required>
+        <input type="text" id="wishArtistInput" placeholder="Artist" required>
+        <input type="text" id="wishYearInput" placeholder="Year / Note (optional)">
+        <input type="color" id="wishColorInput" value="#a855f7" title="Sleeve color">
+        <button type="submit">+ Add to Wishlist</button>
+      </form>
+      <div class="shelf" id="wishShelf"></div>
+    </div>
+  </div>
+
+  <!-- Zero-Gravity Floating Spotlight Overlay -->
+  <div class="spotlight-backdrop" id="spotlight">
+    <div class="spotlight-panel" id="spotlightPanel">
+      <div class="float-stage">
+        <div class="float-disc">
+          <div class="vinyl-label" id="floatLabel"><div class="vinyl-hole"></div></div>
+        </div>
+        <div class="float-sleeve" id="floatSleeve"></div>
+      </div>
+      <div class="spotlight-details">
+        <span class="spotlight-badge" id="floatBadge">In Orbit</span>
+        <h2 id="floatTitle">Album Title</h2>
+        <p id="floatArtist">Artist Name</p>
+        <div class="spotlight-buttons">
+          <button type="button" class="spotlight-btn primary hidden" id="moveToCollectionBtn">Move to Collection</button>
+          <button type="button" class="spotlight-btn secondary" id="closeSpotlightBtn">Dock Back to Shelf</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <input type="file" id="rowCoverInput" accept="image/*" style="display: none;">
 
   <script>
-    // Bumped to v4 so your browser loads the updated .jpeg paths automatically
     const STORAGE_KEY = "my_vinyl_collection_v4";
+    const WISHLIST_KEY = "my_vinyl_wishlist_v1";
 
     const starterRecords = [
       { title: "101 Strings in a Symphony for Lovers", artist: "101 Strings", year: "LP", color: "#0284c7" },
@@ -603,36 +821,117 @@
       { title: "Great Men of Music: Richard Strauss", artist: "Time-Life Records", year: "Box", color: "#0369a1" }
     ];
 
-    let records = loadRecords();
+    let records = loadList(STORAGE_KEY, starterRecords);
+    let wishlist = loadList(WISHLIST_KEY, []);
+    let inWishlistMode = false;
+    let activeSpotlightWishIndex = null;
     let pendingUploadIndex = null;
     let pendingFormCover = null;
 
     const shelf = document.getElementById("shelf");
-    const form = document.getElementById("recordForm");
+    const wishShelf = document.getElementById("wishShelf");
+    const collectionView = document.getElementById("collectionView");
+    const wishlistView = document.getElementById("wishlistView");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const toggleSectorBtn = document.getElementById("toggleSectorBtn");
+    const rocketBtn = document.getElementById("rocketBtn");
     const countBadge = document.getElementById("countBadge");
+    const tarsInput = document.getElementById("tarsInput");
+    const tarsClear = document.getElementById("tarsClear");
+    const spotlight = document.getElementById("spotlight");
+    const floatSleeve = document.getElementById("floatSleeve");
+    const floatLabel = document.getElementById("floatLabel");
+    const floatBadge = document.getElementById("floatBadge");
+    const floatTitle = document.getElementById("floatTitle");
+    const floatArtist = document.getElementById("floatArtist");
+    const moveToCollectionBtn = document.getElementById("moveToCollectionBtn");
+    const closeSpotlightBtn = document.getElementById("closeSpotlightBtn");
     const coverInput = document.getElementById("coverInput");
     const formPhotoLabel = document.getElementById("formPhotoLabel");
     const rowCoverInput = document.getElementById("rowCoverInput");
-    const tarsInput = document.getElementById("tarsInput");
-    const tarsClear = document.getElementById("tarsClear");
 
-    function loadRecords() {
+    function loadList(key, fallback) {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(key);
         if (saved) return JSON.parse(saved);
       } catch (err) {
-        console.warn("Could not read saved records:", err);
+        console.warn("Could not read saved data:", err);
       }
-      return starterRecords;
+      return fallback;
     }
 
-    function saveRecords() {
+    function saveList(key, data) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        localStorage.setItem(key, JSON.stringify(data));
       } catch (err) {
         alert("Browser storage is full! Try removing a few uploaded cover photos.");
       }
     }
+
+    function switchSector(toWishlist) {
+      inWishlistMode = toWishlist;
+      if (inWishlistMode) {
+        collectionView.classList.add("hidden");
+        wishlistView.classList.remove("hidden");
+        pageTitle.textContent = "Future Wishlist";
+        pageSubtitle.textContent = "Vinyls queued for future orbit. Click any item to inspect or move it to your collection.";
+        toggleSectorBtn.textContent = "← Back to Main Collection";
+      } else {
+        wishlistView.classList.add("hidden");
+        collectionView.classList.remove("hidden");
+        pageTitle.textContent = "My Vinyl Collection";
+        pageSubtitle.textContent = "Click any sleeve to float it in zero-gravity. Click the flying rocket 🚀 to visit your Future Wishlist.";
+        toggleSectorBtn.textContent = "🚀 Jump to Future Wishlist";
+      }
+      renderActiveView();
+    }
+
+    rocketBtn.addEventListener("click", () => switchSector(!inWishlistMode));
+    toggleSectorBtn.addEventListener("click", () => switchSector(!inWishlistMode));
+
+    function openSpotlight(rec, isWish, wishIndex) {
+      const hasCover = Boolean(rec.cover);
+      floatSleeve.style.backgroundImage = hasCover
+        ? `url('${rec.cover}')`
+        : `linear-gradient(145deg, ${rec.color}cc, #020617 92%)`;
+      floatLabel.style.background = hasCover ? `url('${rec.cover}')` : rec.color;
+      floatLabel.style.backgroundSize = "cover";
+      floatLabel.style.backgroundPosition = "center";
+
+      floatBadge.textContent = isWish ? `Wishlist • ${rec.year || "Future"}` : `In Orbit • ${rec.year || "LP"}`;
+      floatTitle.textContent = rec.title;
+      floatArtist.textContent = rec.artist;
+
+      if (isWish) {
+        activeSpotlightWishIndex = wishIndex;
+        moveToCollectionBtn.classList.remove("hidden");
+      } else {
+        activeSpotlightWishIndex = null;
+        moveToCollectionBtn.classList.add("hidden");
+      }
+      spotlight.classList.add("active");
+    }
+
+    function closeSpotlight() {
+      spotlight.classList.remove("active");
+      activeSpotlightWishIndex = null;
+    }
+
+    closeSpotlightBtn.addEventListener("click", closeSpotlight);
+    spotlight.addEventListener("click", (e) => {
+      if (e.target === spotlight) closeSpotlight();
+    });
+
+    moveToCollectionBtn.addEventListener("click", () => {
+      if (activeSpotlightWishIndex === null) return;
+      const item = wishlist.splice(activeSpotlightWishIndex, 1)[0];
+      records.unshift(item);
+      saveList(WISHLIST_KEY, wishlist);
+      saveList(STORAGE_KEY, records);
+      closeSpotlight();
+      switchSector(false);
+    });
 
     function processImageFile(file) {
       return new Promise((resolve, reject) => {
@@ -645,12 +944,8 @@
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext("2d");
-
             const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
             resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.onerror = reject;
@@ -672,29 +967,94 @@
       const file = e.target.files[0];
       if (!file || pendingUploadIndex === null) return;
       records[pendingUploadIndex].cover = await processImageFile(file);
-      saveRecords();
-      renderShelf();
+      saveList(STORAGE_KEY, records);
+      renderActiveView();
       pendingUploadIndex = null;
       rowCoverInput.value = "";
     });
 
     tarsInput.addEventListener("input", () => {
       tarsClear.style.display = tarsInput.value.trim() ? "inline-block" : "none";
-      renderShelf();
+      renderActiveView();
     });
 
     tarsClear.addEventListener("click", () => {
       tarsInput.value = "";
       tarsClear.style.display = "none";
       tarsInput.focus();
-      renderShelf();
+      renderActiveView();
     });
 
-    function renderShelf() {
-      shelf.innerHTML = "";
+    function buildCard(rec, index, isWish) {
+      const card = document.createElement("div");
+      card.className = "record-card";
+
+      const hasCover = Boolean(rec.cover);
+      const sleeveBg = hasCover
+        ? `url('${rec.cover}')`
+        : `linear-gradient(145deg, ${rec.color}cc, #020617 92%)`;
+      const labelBg = hasCover ? `url('${rec.cover}')` : rec.color;
+
+      card.innerHTML = `
+        <div class="vinyl-disc">
+          <div class="vinyl-label" style="background: ${labelBg}; background-size: cover; background-position: center;">
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+        <div class="sleeve ${hasCover ? "has-cover" : ""}" style="background-image: ${sleeveBg};">
+          <div class="cover-actions">
+            ${isWish
+              ? `<button type="button" class="mini-btn remove remove-btn" title="Remove from wishlist">✕</button>`
+              : `<button type="button" class="mini-btn upload-btn" title="Upload cover photo">📷 Cover</button>
+                 ${hasCover ? `<button type="button" class="mini-btn remove remove-btn" title="Remove cover">✕</button>` : ""}`
+            }
+          </div>
+          <span class="year-tag">${rec.year || (isWish ? "Wish" : "LP")}</span>
+          <div class="sleeve-info">
+            <p class="album-title">${rec.title}</p>
+            <p class="artist-name">${rec.artist}</p>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".cover-actions")) return;
+        openSpotlight(rec, isWish, index);
+      });
+
+      const uploadBtn = card.querySelector(".upload-btn");
+      if (uploadBtn) {
+        uploadBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pendingUploadIndex = index;
+          rowCoverInput.click();
+        });
+      }
+
+      const removeBtn = card.querySelector(".remove-btn");
+      if (removeBtn) {
+        removeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isWish) {
+            wishlist.splice(index, 1);
+            saveList(WISHLIST_KEY, wishlist);
+          } else {
+            delete records[index].cover;
+            saveList(STORAGE_KEY, records);
+          }
+          renderActiveView();
+        });
+      }
+
+      return card;
+    }
+
+    function renderActiveView() {
+      const list = inWishlistMode ? wishlist : records;
+      const target = inWishlistMode ? wishShelf : shelf;
       const query = tarsInput.value.trim().toLowerCase();
 
-      const filtered = records
+      const filtered = list
         .map((rec, index) => ({ rec, index }))
         .filter(({ rec }) => {
           if (!query) return true;
@@ -705,71 +1065,25 @@
           );
         });
 
+      const labelWord = inWishlistMode ? "Wishlist" : "Records";
       countBadge.textContent = query
-        ? `TARS found ${filtered.length} of ${records.length} Records`
-        : `${records.length} Records in Orbit`;
+        ? `TARS found ${filtered.length} of ${list.length} ${labelWord}`
+        : `${list.length} ${labelWord} in Orbit`;
 
+      target.innerHTML = "";
       if (filtered.length === 0) {
-        shelf.innerHTML = `<div class="empty-state">TARS: No matching vinyl found in orbit for "<strong>${query}</strong>".</div>`;
+        target.innerHTML = query
+          ? `<div class="empty-state">TARS: No matches found for "<strong>${query}</strong>".</div>`
+          : `<div class="empty-state">No future vinyls listed yet. Add your first wish above!</div>`;
         return;
       }
 
       filtered.forEach(({ rec, index }) => {
-        const card = document.createElement("div");
-        card.className = "record-card";
-
-        const hasCover = Boolean(rec.cover);
-        const sleeveBg = hasCover
-          ? `url('${rec.cover}')`
-          : `linear-gradient(145deg, ${rec.color}cc, #020617 92%)`;
-
-        const labelBg = hasCover ? `url('${rec.cover}')` : rec.color;
-
-        card.innerHTML = `
-          <div class="vinyl-disc">
-            <div class="vinyl-label" style="background: ${labelBg}; background-size: cover; background-position: center;">
-              <div class="vinyl-hole"></div>
-            </div>
-          </div>
-          <div class="sleeve ${hasCover ? "has-cover" : ""}" style="background-image: ${sleeveBg};">
-            <div class="cover-actions">
-              <button type="button" class="mini-btn upload-btn" title="Upload or take cover photo">📷 Cover</button>
-              ${hasCover ? `<button type="button" class="mini-btn remove remove-btn" title="Remove cover photo">✕</button>` : ""}
-            </div>
-            <span class="year-tag">${rec.year || "LP"}</span>
-            <div class="sleeve-info">
-              <p class="album-title" title="${rec.title.replace(/"/g, '&quot;')}">${rec.title}</p>
-              <p class="artist-name" title="${rec.artist.replace(/"/g, '&quot;')}">${rec.artist}</p>
-            </div>
-          </div>
-        `;
-
-        card.addEventListener("click", (e) => {
-          if (e.target.closest(".cover-actions")) return;
-          card.classList.toggle("open");
-        });
-
-        card.querySelector(".upload-btn").addEventListener("click", (e) => {
-          e.stopPropagation();
-          pendingUploadIndex = index;
-          rowCoverInput.click();
-        });
-
-        const removeBtn = card.querySelector(".remove-btn");
-        if (removeBtn) {
-          removeBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            delete records[index].cover;
-            saveRecords();
-            renderShelf();
-          });
-        }
-
-        shelf.appendChild(card);
+        target.appendChild(buildCard(rec, index, inWishlistMode));
       });
     }
 
-    form.addEventListener("submit", (e) => {
+    document.getElementById("recordForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const newRecord = {
         title: document.getElementById("titleInput").value.trim(),
@@ -777,19 +1091,31 @@
         year: document.getElementById("yearInput").value.trim() || "LP",
         color: document.getElementById("colorInput").value
       };
-      if (pendingFormCover) {
-        newRecord.cover = pendingFormCover;
-      }
+      if (pendingFormCover) newRecord.cover = pendingFormCover;
       records.unshift(newRecord);
-      saveRecords();
-      form.reset();
+      saveList(STORAGE_KEY, records);
+      e.target.reset();
       pendingFormCover = null;
       formPhotoLabel.textContent = "📷 Cover Photo";
       document.getElementById("colorInput").value = "#38bdf8";
-      renderShelf();
+      renderActiveView();
     });
 
-    renderShelf();
+    document.getElementById("wishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      wishlist.unshift({
+        title: document.getElementById("wishTitleInput").value.trim(),
+        artist: document.getElementById("wishArtistInput").value.trim(),
+        year: document.getElementById("wishYearInput").value.trim() || "Wish",
+        color: document.getElementById("wishColorInput").value
+      });
+      saveList(WISHLIST_KEY, wishlist);
+      e.target.reset();
+      document.getElementById("wishColorInput").value = "#a855f7";
+      renderActiveView();
+    });
+
+    renderActiveView();
   </script>
 
 </body>
