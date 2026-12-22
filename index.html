@@ -91,7 +91,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* Glassmorphic Form */
     .add-form {
       display: flex;
       flex-wrap: wrap;
@@ -138,12 +137,8 @@
       align-items: center;
       gap: 0.4rem;
     }
-    .file-btn:hover {
-      background: rgba(14, 165, 233, 0.15);
-    }
-    .file-btn input[type="file"] {
-      display: none;
-    }
+    .file-btn:hover { background: rgba(14, 165, 233, 0.15); }
+    .file-btn input[type="file"] { display: none; }
 
     button {
       background: linear-gradient(135deg, #0ea5e9, #7c3aed);
@@ -153,20 +148,17 @@
       cursor: pointer;
       box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
     }
-
     button:hover {
       filter: brightness(1.12);
       box-shadow: 0 0 22px rgba(124, 58, 237, 0.5);
     }
 
-    /* Grid shelf */
     .shelf {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 3.2rem 2rem;
     }
 
-    /* Record card container */
     .record-card {
       position: relative;
       width: 190px;
@@ -175,7 +167,6 @@
       cursor: pointer;
     }
 
-    /* Spinning vinyl disc tucked behind the sleeve */
     .vinyl-disc {
       position: absolute;
       top: 5px;
@@ -223,7 +214,6 @@
       to { transform: translateX(74px) rotate(360deg); }
     }
 
-    /* Album sleeve cover */
     .sleeve {
       position: relative;
       width: 190px;
@@ -244,7 +234,6 @@
       background-position: center;
     }
 
-    /* Dark fade at the bottom so text stays readable over photos */
     .sleeve.has-cover::after {
       content: "";
       position: absolute;
@@ -254,10 +243,7 @@
       z-index: 1;
     }
 
-    .sleeve-info {
-      position: relative;
-      z-index: 2;
-    }
+    .sleeve-info { position: relative; z-index: 2; }
 
     .record-card:hover .sleeve {
       transform: translateY(-4px);
@@ -299,7 +285,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Hover buttons to upload/clear cover photos */
     .cover-actions {
       position: absolute;
       top: 8px;
@@ -311,9 +296,7 @@
       transition: opacity 0.2s ease;
     }
     .record-card:hover .cover-actions,
-    .record-card:focus-within .cover-actions {
-      opacity: 1;
-    }
+    .record-card:focus-within .cover-actions { opacity: 1; }
 
     .mini-btn {
       background: rgba(2, 6, 23, 0.82);
@@ -325,16 +308,12 @@
       cursor: pointer;
       backdrop-filter: blur(4px);
     }
-    .mini-btn:hover {
-      background: rgba(14, 165, 233, 0.35);
-    }
+    .mini-btn:hover { background: rgba(14, 165, 233, 0.35); }
     .mini-btn.remove {
       border-color: rgba(244, 63, 94, 0.55);
       color: #fecdd3;
     }
-    .mini-btn.remove:hover {
-      background: rgba(225, 29, 72, 0.45);
-    }
+    .mini-btn.remove:hover { background: rgba(225, 29, 72, 0.45); }
   </style>
 </head>
 <body>
@@ -342,7 +321,7 @@
   <div class="container">
     <header>
       <h1>My Vinyl Collection</h1>
-      <p class="subtitle">Click a sleeve to spin the record. Hover a sleeve to upload a cover photo (auto-cropped to square).</p>
+      <p class="subtitle">Click a sleeve to spin the record. Hover a sleeve to upload a cover photo.</p>
       <div class="stats-bar" id="countBadge">Loading collection...</div>
     </header>
 
@@ -361,26 +340,26 @@
     <div class="shelf" id="shelf"></div>
   </div>
 
-  <!-- Hidden file input reused when clicking the Cover button on any existing sleeve -->
   <input type="file" id="rowCoverInput" accept="image/*" style="display: none;">
 
   <script>
-    const STORAGE_KEY = "my_vinyl_collection_v2";
+    // Bumped to v3 so your browser automatically loads the new GitHub image paths
+    const STORAGE_KEY = "my_vinyl_collection_v3";
 
     const starterRecords = [
       { title: "101 Strings in a Symphony for Lovers", artist: "101 Strings", year: "LP", color: "#0284c7" },
-      { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155" },
+      { title: "Back in Black", artist: "AC/DC", year: "1980", color: "#334155", cover: "images/acdc-back-in-black.jpg" },
       { title: "Alicia Bridges", artist: "Alicia Bridges", year: "1978", color: "#db2777" },
-      { title: "Scarlatti: Seven Sonatas / Soler: Six Sonatas", artist: "Alicia de Larrocha", year: "LP", color: "#7c3aed" },
+      { title: "Scarlatti: Seven Sonatas / Soler: Six Sonatas", artist: "Alicia de Larrocha", year: "LP", color: "#7c3aed", cover: "images/alicia-de-larrocha-scarlatti-soler.jpg" },
       { title: "Alicia", artist: "Alicia Myers", year: "LP", color: "#c026d3" },
       { title: "Something About You", artist: "Angela Bofill", year: "LP", color: "#e11d48" },
       { title: "Let's Keep It That Way", artist: "Anne Murray", year: "1978", color: "#0d9488" },
       { title: "Greatest Hits (Columbia CS 9812)", artist: "The Buckinghams", year: "LP", color: "#2563eb" },
       { title: "Now & Then", artist: "Carpenters", year: "LP", color: "#ca8a04" },
-      { title: "Mozart: Symphony No. 38 (\"Prague\") & No. 39 (LDR 71088)", artist: "Chicago Symphony Orchestra / Sir Georg Solti", year: "LP", color: "#4f46e5" },
+      { title: "Mozart: Symphony No. 38 (\"Prague\") & No. 39 (LDR 71088)", artist: "Chicago Symphony Orchestra / Sir Georg Solti", year: "LP", color: "#4f46e5", cover: "images/mozart-solti-chicago.jpg" },
       { title: "Johnny B. Goode (Pickwick SPC-3327)", artist: "Chuck Berry", year: "LP", color: "#dc2626" },
       { title: "The Late, Late Show (Capitol)", artist: "Dakota Staton", year: "LP", color: "#6d28d9" },
-      { title: "Diamond Star Halos", artist: "Def Leppard", year: "LP", color: "#9333ea" },
+      { title: "Diamond Star Halos", artist: "Def Leppard", year: "LP", color: "#9333ea", cover: "images/def-leppard-diamond-star-halos.jpg" },
       { title: "Baby It's Me", artist: "Diana Ross", year: "LP", color: "#ec4899" },
       { title: "Four Seasons of Love", artist: "Donna Summer", year: "LP", color: "#ea580c" },
       { title: "Earl \"Fatha\" Hines (Everest Records FS-246)", artist: "Earl \"Fatha\" Hines", year: "LP", color: "#b45309" },
@@ -390,10 +369,10 @@
       { title: "All Alone (Reprise)", artist: "Frank Sinatra", year: "LP", color: "#1d4ed8" },
       { title: "Ultimate Sinatra", artist: "Frank Sinatra", year: "2015", color: "#3b82f6" },
       { title: "Octet (Boston Symphony Chamber Players; Nonesuch Digital)", artist: "Franz Schubert", year: "LP", color: "#6366f1" },
-      { title: "Family Library of Great Music: Beethoven (Album 1)", artist: "Funk & Wagnalls", year: "LP", color: "#8b5cf6" },
+      { title: "Family Library of Great Music: Beethoven (Album 1)", artist: "Funk & Wagnalls", year: "LP", color: "#8b5cf6", cover: "images/funk-wagnalls-beethoven.jpg" },
       { title: "...And I Mean It!", artist: "Genya Ravan", year: "1979", color: "#be123c" },
       { title: "Experience Gloria Gaynor", artist: "Gloria Gaynor", year: "LP", color: "#a855f7" },
-      { title: "DISCO4 :: GENERATIONS", artist: "HEALTH", year: "LP", color: "#475569" },
+      { title: "DISCO4 :: GENERATIONS", artist: "HEALTH", year: "LP", color: "#475569", cover: "images/health-disco4-generations.jpg" },
       { title: "Anthology", artist: "Jackson 5", year: "LP", color: "#d97706" },
       { title: "The Session (Recorded in London) (2LP)", artist: "Jerry Lee Lewis", year: "2LP", color: "#b91c1c" },
       { title: "You Light Up My Life", artist: "Johnny Mathis", year: "LP", color: "#0891b2" },
@@ -401,15 +380,15 @@
       { title: "Piano Rags by Scott Joplin, Volume II (Nonesuch)", artist: "Joshua Rifkin", year: "LP", color: "#047857" },
       { title: "Who Knows Where the Time Goes", artist: "Judy Collins", year: "1968", color: "#7e22ce" },
       { title: "Command Performance! Great Dance Hits (CL 2221)", artist: "Les & Larry Elgart", year: "LP", color: "#1e40af" },
-      { title: "Master of Puppets", artist: "Metallica", year: "LP", color: "#991b1b" },
+      { title: "Master of Puppets", artist: "Metallica", year: "LP", color: "#991b1b", cover: "images/metallica-master-of-puppets.jpg" },
       { title: "Bobbie Sue", artist: "The Oak Ridge Boys", year: "LP", color: "#65a30d" },
       { title: "The Dark Side of the Moon", artist: "Pink Floyd", year: "1973", color: "#1e293b" },
-      { title: "Bohemian Rhapsody (The Original Soundtrack)", artist: "Queen", year: "LP", color: "#4338ca" },
+      { title: "Bohemian Rhapsody (The Original Soundtrack)", artist: "Queen", year: "LP", color: "#4338ca", cover: "images/queen-bohemian-rhapsody.jpg" },
       { title: "Greatest Hits II", artist: "Queen", year: "1991", color: "#1e3a8a" },
-      { title: "Songs for the Deaf", artist: "Queens of the Stone Age", year: "LP", color: "#dc2626" },
+      { title: "Songs for the Deaf", artist: "Queens of the Stone Age", year: "LP", color: "#dc2626", cover: "images/queens-of-the-stone-age-songs-for-the-deaf.jpg" },
       { title: "The Dude", artist: "Quincy Jones", year: "1981", color: "#f59e0b" },
       { title: "1935–1977 \"I've been away for awhile now...\"", artist: "Ral Donner", year: "LP", color: "#0369a1" },
-      { title: "Have a Smile with Me (ABC-Paramount ABC-495)", artist: "Ray Charles", year: "LP", color: "#ca8a04" },
+      { title: "Have a Smile with Me (ABC-Paramount ABC-495)", artist: "Ray Charles", year: "LP", color: "#ca8a04", cover: "images/ray-charles-have-a-smile.jpg" },
       { title: "Let's Twist Again (Coronet Records CXS 157)", artist: "Robby Robber & The Hi-Jackers", year: "LP", color: "#ea580c" },
       { title: "Smiler", artist: "Rod Stewart", year: "1974", color: "#16a34a" },
       { title: "16 Greatest Hits (MCA-37049)", artist: "Steppenwolf", year: "LP", color: "#52525b" },
@@ -422,7 +401,7 @@
       { title: "First Christmas Record for Children (Harmony)", artist: "Various Artists", year: "LP", color: "#15803d" },
       { title: "Stiffs Live", artist: "Various Artists", year: "LP", color: "#e11d48" },
       { title: "Nimrods: The Soundtrack", artist: "Various Artists / Green Day", year: "LP", color: "#4d7c0f" },
-      { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626" },
+      { title: "Elephant", artist: "The White Stripes", year: "LP", color: "#dc2626", cover: "images/white-stripes-elephant.jpg" },
       { title: "Quintet in G Minor (K.516) (Griller Quartet; London ffrr)", artist: "Wolfgang Amadeus Mozart", year: "LP", color: "#4f46e5" },
       { title: "Great Men of Music: Béla Bartók", artist: "Time-Life Records", year: "Box", color: "#5b21b6" },
       { title: "Great Men of Music: Ludwig van Beethoven", artist: "Time-Life Records", year: "Box", color: "#6d28d9" },
@@ -458,11 +437,10 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       } catch (err) {
-        alert("Browser storage is full! Try removing a few cover photos or using smaller images.");
+        alert("Browser storage is full! Try removing a few uploaded cover photos.");
       }
     }
 
-    // Auto-crops any uploaded photo to a centered 360x360 square and compresses it
     function processImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -475,7 +453,6 @@
             canvas.height = size;
             const ctx = canvas.getContext("2d");
 
-            // Center square crop
             const minSide = Math.min(img.width, img.height);
             const sx = (img.width - minSide) / 2;
             const sy = (img.height - minSide) / 2;
@@ -491,7 +468,6 @@
       });
     }
 
-    // Handle photo chosen in the "Add Vinyl" form
     coverInput.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -499,7 +475,6 @@
       formPhotoLabel.textContent = "✅ Photo Ready";
     });
 
-    // Handle photo chosen for an existing sleeve
     rowCoverInput.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file || pendingUploadIndex === null) return;
@@ -523,9 +498,7 @@
           ? `url('${rec.cover}')`
           : `linear-gradient(145deg, ${rec.color}cc, #020617 92%)`;
 
-        const labelBg = hasCover
-          ? `url('${rec.cover}')`
-          : rec.color;
+        const labelBg = hasCover ? `url('${rec.cover}')` : rec.color;
 
         card.innerHTML = `
           <div class="vinyl-disc">
@@ -546,20 +519,17 @@
           </div>
         `;
 
-        // Toggle spinning record when clicking the card
         card.addEventListener("click", (e) => {
           if (e.target.closest(".cover-actions")) return;
           card.classList.toggle("open");
         });
 
-        // Upload photo for this specific record
         card.querySelector(".upload-btn").addEventListener("click", (e) => {
           e.stopPropagation();
           pendingUploadIndex = index;
           rowCoverInput.click();
         });
 
-        // Remove photo if present
         const removeBtn = card.querySelector(".remove-btn");
         if (removeBtn) {
           removeBtn.addEventListener("click", (e) => {
