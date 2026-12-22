@@ -118,3 +118,81 @@
     .album-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
     .artist-name { font-size: 0.85rem; opacity: 0.9; margin: 0.2rem 0 0; }
     .year-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.75rem;
+      background: rgba(0,0,0,0.45);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Vinyl Collection</h1>
+  <p class="subtitle">Click any album sleeve to slide out the record.</p>
+
+  <form class="add-form" id="recordForm">
+    <input type="text" id="titleInput" placeholder="Album title" required>
+    <input type="text" id="artistInput" placeholder="Artist" required>
+    <input type="number" id="yearInput" placeholder="Year" min="1900" max="2030" required>
+    <input type="color" id="colorInput" value="#3b82f6" title="Sleeve color">
+    <button type="submit">Add Vinyl</button>
+  </form>
+
+  <div class="shelf" id="shelf"></div>
+
+  <script>
+    // Starter sample records (you can edit or replace these)
+    const records = [
+      { title: "Kind of Blue", artist: "Miles Davis", year: 1959, color: "#1d4ed8" },
+      { title: "Rumours", artist: "Fleetwood Mac", year: 1977, color: "#b45309" },
+      { title: "Random Access Memories", artist: "Daft Punk", year: 2013, color: "#3f3f46" },
+      { title: "Abbey Road", artist: "The Beatles", year: 1969, color: "#15803d" }
+    ];
+
+    const shelf = document.getElementById("shelf");
+    const form = document.getElementById("recordForm");
+
+    function renderShelf() {
+      shelf.innerHTML = "";
+      records.forEach((rec) => {
+        const card = document.createElement("div");
+        card.className = "record-card";
+        card.innerHTML = `
+          <div class="vinyl-disc">
+            <div class="vinyl-label" style="background: ${rec.color};">
+              <div class="vinyl-hole"></div>
+            </div>
+          </div>
+          <div class="sleeve" style="background: linear-gradient(135deg, ${rec.color}, #18181b);">
+            <span class="year-tag">${rec.year}</span>
+            <p class="album-title">${rec.title}</p>
+            <p class="artist-name">${rec.artist}</p>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          card.classList.toggle("open");
+        });
+        shelf.appendChild(card);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      records.push({
+        title: document.getElementById("titleInput").value.trim(),
+        artist: document.getElementById("artistInput").value.trim(),
+        year: document.getElementById("yearInput").value,
+        color: document.getElementById("colorInput").value
+      });
+      form.reset();
+      renderShelf();
+    });
+
+    renderShelf();
+  </script>
+
+</body>
+</html>
